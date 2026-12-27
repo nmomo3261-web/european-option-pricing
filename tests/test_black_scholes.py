@@ -9,7 +9,7 @@ from option_pricing.black_scholes import (
     finite_difference_delta_gamma,
     put_call_parity_residual,
 )
-
+import implied_volatility
 
 def test_known_reference_prices():
     call = black_scholes_price(100.0, 100.0, 1.0, 0.05, 0.20, "call")
@@ -62,3 +62,26 @@ def test_invalid_inputs_raise():
         black_scholes_price(100.0, 100.0, -0.1, 0.05, 0.20, "call")
     with pytest.raises(ValueError):
         black_scholes_price(100.0, 100.0, 1.0, 0.05, 0.20, "asian")  # type: ignore[arg-type]
+""" le test d 'aller retour"""       
+@pytest.mark.parametrize("option_type", ["call", "put"])
+def test_implied_volatility_roundtrip(option_type):
+    sigma_true = 0.27
+    price = black_scholes_price(
+        spot=105.0,
+        strike=100.0,
+        maturity=0.8,
+        rate=0.03,
+        volatility=sigma_true,
+        option_type=option_type,
+        dividend_yield=0.01,
+    )
+    sigma_hat = implied_volatility(
+        price=price,
+        spot=105.0,
+        strike=100.0,
+        maturity=0.8,
+        rate=0.03,
+        option_type=option_type,
+        dividend_yield=0.01,
+    )
+    assert math.isclose(sigma_hat, sigma_true, rel_tol=1e-8)        
