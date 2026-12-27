@@ -181,8 +181,9 @@ def finite_difference_delta_gamma(
     delta_fd = (v_up - v_dn) / (2.0 * h)
     gamma_fd = (v_up - 2.0 * v_mid + v_dn) / (h * h)
     return float(np.float64(delta_fd)), float(np.float64(gamma_fd))
-    """volatility"""
-    def implied_volatility(
+
+
+def implied_volatility(
     price: float,
     spot: float,
     strike: float,

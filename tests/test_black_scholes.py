@@ -8,8 +8,8 @@ from option_pricing.black_scholes import (
     black_scholes_price,
     finite_difference_delta_gamma,
     put_call_parity_residual,
+    implied_volatility,
 )
-import implied_volatility
 
 def test_known_reference_prices():
     call = black_scholes_price(100.0, 100.0, 1.0, 0.05, 0.20, "call")
